@@ -19,6 +19,7 @@ from database import (initialize_database,
                       )
 
 from config import CALLBACK_THRESHOLD, MAX_INVALID_PERCENT,MIN_INPUT_RECORDS
+from audit import start_run, finish_successful_run
 
 import logging #Pythons inbuilt tool for recording events
 from quality import check_summary_totals, check_invalid_percentage,check_input_volume
@@ -53,7 +54,7 @@ def summarize_calls(filename):
 
         for call in reader:
             total_calls += 1
-            date = call["date"]
+            
             #Reject rows with missing or extra fields
             if not has_complete_row(call):
                 invalid_calls += 1
@@ -131,7 +132,7 @@ def summarize_calls(filename):
             #Build a cleaned record using consistent values and types
             cleaned_call = {
                 "call_id": call_id,
-                "date": date,
+                "date": call_date,
                 "customer": call["customer"].strip(),
                 "phone": call["phone"].strip(),
                 "status": status,
@@ -180,11 +181,30 @@ if __name__ == "__main__":
     )
 
     logging.info("Import started")
-
+    # Define the database path before starting the audit
+    database_file = project_folder / "calls.db"
     # Build paths for the input data and output report
     data_file = project_folder / "calls.csv"
-    report_file = project_folder / "summary.json"
     try:
+        # Record this execution before reading or validating the input
+        run_id = start_run(database_file, data_file)
+        # Show which run was created and where it was saved
+        print("Audit run created:", run_id)
+        print("Audit database:", database_file)
+
+    except sqlite3.Error:
+        logging.exception("Could not create the pipeline audit record")
+        print("Could not start run auditing. Check tracker.log.")
+        raise SystemExit(1)
+
+    # Include the ID so we can connect log entries to the audit record
+    logging.info("Run %s started", run_id)
+
+    
+    report_file = project_folder / "summary.json"
+    
+    try:
+        
         # Attempt to read and process the input file
         summary = summarize_calls(data_file)
 
@@ -239,6 +259,7 @@ if __name__ == "__main__":
             #Create the database and tables if not existent
             initialize_database(database_file)
 
+
             #Save only the records that passed validation
             inserted_calls = save_calls(database_file, summary["valid_calls"])
 
@@ -279,6 +300,21 @@ if __name__ == "__main__":
             logging.exception("Import failed while saving the JSON report")
 
             print("Could not import file, check tracker.log for details.")
+            raise SystemExit(1)
+        try:
+            # Mark success only after database work and both exports succeed
+            finish_successful_run(database_file, run_id, summary)
+
+        except (sqlite3.Error, ValueError):
+            logging.exception(
+                "Run %s: processing finished, but audit update failed",
+                run_id,
+                )
+
+            print(
+                "Data and reports were saved, "
+                "but the audit update failed. Check tracker.log."
+                )
             raise SystemExit(1)
 
         #Record completion only after both stages succeed

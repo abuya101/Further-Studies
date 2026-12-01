@@ -783,3 +783,109 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/oem/Desktop/Pytho
 2026-11-26 16:10:10,268 | INFO | Data reconciliation checks passed
 2026-11-26 16:10:10,268 | INFO | Quality checks passed | invalid=15.00% | limit=20.00%
 2026-11-26 16:10:10,272 | INFO | Import completed | total=100 valid=79 invalid=15 duplicate=6
+2026-12-01 10:37:15,712 | INFO | Import started
+2026-12-01 10:37:47,063 | INFO | Import started
+2026-12-01 10:38:47,520 | INFO | Import started
+2026-12-01 10:38:47,562 | INFO | Run f7d92e65-99ce-4d3e-832d-72a4636cbe8e started
+2026-12-01 10:38:47,562 | WARNING | Invalid status in call C006: 'mised'
+2026-12-01 10:38:47,562 | WARNING | Duplicate call skipped: C001
+2026-12-01 10:38:47,563 | WARNING | CSV line 10: invalid duration in call C008: 'hello'
+2026-12-01 10:38:47,563 | WARNING | CSV line 11: invalid date in call C009: '2026-02-30'
+2026-12-01 10:38:47,563 | WARNING | CSV line 12: invalid date in call C010: '2026-02-30'
+2026-12-01 10:38:47,563 | WARNING | CSV line 13: missing call ID
+2026-12-01 10:38:47,563 | WARNING | Invalid status in call C020: 'unknown'
+2026-12-01 10:38:47,563 | WARNING | Invalid status in call C021: 'unknown'
+2026-12-01 10:38:47,563 | WARNING | CSV line 33: invalid duration in call C030: 'hello'
+2026-12-01 10:38:47,563 | WARNING | CSV line 34: invalid duration in call C031: 'hello'
+2026-12-01 10:38:47,563 | WARNING | CSV line 43: invalid duration in call C040: '-15'
+2026-12-01 10:38:47,563 | WARNING | CSV line 44: invalid duration in call C041: '-15'
+2026-12-01 10:38:47,563 | WARNING | CSV line 53: invalid date in call C050: '2026-11-31'
+2026-12-01 10:38:47,563 | WARNING | CSV line 54: invalid date in call C051: '2026-11-31'
+2026-12-01 10:38:47,563 | WARNING | CSV line 63: missing call ID
+2026-12-01 10:38:47,563 | WARNING | CSV line 64: missing or extra fields
+2026-12-01 10:38:47,563 | WARNING | Duplicate call skipped: C011
+2026-12-01 10:38:47,563 | WARNING | Duplicate call skipped: C014
+2026-12-01 10:38:47,563 | WARNING | Duplicate call skipped: C018
+2026-12-01 10:38:47,563 | WARNING | Duplicate call skipped: C022
+2026-12-01 10:38:47,563 | WARNING | Duplicate call skipped: C031
+2026-12-01 10:38:47,564 | INFO | Data reconciliation checks passed
+2026-12-01 10:38:47,564 | INFO | Quality checks passed | invalid=15.00% | limit=20.00%
+2026-12-01 10:38:47,567 | INFO | Import completed | total=100 valid=79 invalid=15 duplicate=6
+2026-12-01 10:45:40,274 | INFO | Import started
+2026-12-01 10:45:40,294 | INFO | Run 00bab610-368f-4cff-af30-9dee91fef2d4 started
+2026-12-01 10:45:40,294 | WARNING | Invalid status in call C006: 'mised'
+2026-12-01 10:45:40,294 | WARNING | Duplicate call skipped: C001
+2026-12-01 10:45:40,295 | WARNING | CSV line 10: invalid duration in call C008: 'hello'
+2026-12-01 10:45:40,295 | WARNING | CSV line 11: invalid date in call C009: '2026-02-30'
+2026-12-01 10:45:40,295 | WARNING | CSV line 12: invalid date in call C010: '2026-02-30'
+2026-12-01 10:45:40,295 | WARNING | CSV line 13: missing call ID
+2026-12-01 10:45:40,295 | WARNING | Invalid status in call C020: 'unknown'
+2026-12-01 10:45:40,295 | WARNING | Invalid status in call C021: 'unknown'
+2026-12-01 10:45:40,296 | WARNING | CSV line 33: invalid duration in call C030: 'hello'
+2026-12-01 10:45:40,296 | WARNING | CSV line 34: invalid duration in call C031: 'hello'
+2026-12-01 10:45:40,296 | WARNING | CSV line 43: invalid duration in call C040: '-15'
+2026-12-01 10:45:40,296 | WARNING | CSV line 44: invalid duration in call C041: '-15'
+2026-12-01 10:45:40,296 | WARNING | CSV line 53: invalid date in call C050: '2026-11-31'
+2026-12-01 10:45:40,296 | WARNING | CSV line 54: invalid date in call C051: '2026-11-31'
+2026-12-01 10:45:40,296 | WARNING | CSV line 63: missing call ID
+2026-12-01 10:45:40,297 | WARNING | CSV line 64: missing or extra fields
+2026-12-01 10:45:40,297 | WARNING | Duplicate call skipped: C011
+2026-12-01 10:45:40,297 | WARNING | Duplicate call skipped: C014
+2026-12-01 10:45:40,297 | WARNING | Duplicate call skipped: C018
+2026-12-01 10:45:40,297 | WARNING | Duplicate call skipped: C022
+2026-12-01 10:45:40,297 | WARNING | Duplicate call skipped: C031
+2026-12-01 10:45:40,297 | INFO | Data reconciliation checks passed
+2026-12-01 10:45:40,298 | INFO | Quality checks passed | invalid=15.00% | limit=20.00%
+2026-12-01 10:45:40,309 | INFO | Import completed | total=100 valid=79 invalid=15 duplicate=6
+2026-12-01 10:53:16,136 | INFO | Import started
+2026-12-01 10:53:16,158 | INFO | Run 431d0360-4cee-49a9-9574-72088a8b08fc started
+2026-12-01 10:53:16,159 | WARNING | Invalid status in call C006: 'mised'
+2026-12-01 10:53:16,159 | WARNING | Duplicate call skipped: C001
+2026-12-01 10:53:16,159 | WARNING | CSV line 10: invalid duration in call C008: 'hello'
+2026-12-01 10:53:16,159 | WARNING | CSV line 11: invalid date in call C009: '2026-02-30'
+2026-12-01 10:53:16,159 | WARNING | CSV line 12: invalid date in call C010: '2026-02-30'
+2026-12-01 10:53:16,159 | WARNING | CSV line 13: missing call ID
+2026-12-01 10:53:16,160 | WARNING | Invalid status in call C020: 'unknown'
+2026-12-01 10:53:16,160 | WARNING | Invalid status in call C021: 'unknown'
+2026-12-01 10:53:16,160 | WARNING | CSV line 33: invalid duration in call C030: 'hello'
+2026-12-01 10:53:16,160 | WARNING | CSV line 34: invalid duration in call C031: 'hello'
+2026-12-01 10:53:16,160 | WARNING | CSV line 43: invalid duration in call C040: '-15'
+2026-12-01 10:53:16,161 | WARNING | CSV line 44: invalid duration in call C041: '-15'
+2026-12-01 10:53:16,161 | WARNING | CSV line 53: invalid date in call C050: '2026-11-31'
+2026-12-01 10:53:16,161 | WARNING | CSV line 54: invalid date in call C051: '2026-11-31'
+2026-12-01 10:53:16,161 | WARNING | CSV line 63: missing call ID
+2026-12-01 10:53:16,161 | WARNING | CSV line 64: missing or extra fields
+2026-12-01 10:53:16,162 | WARNING | Duplicate call skipped: C011
+2026-12-01 10:53:16,162 | WARNING | Duplicate call skipped: C014
+2026-12-01 10:53:16,162 | WARNING | Duplicate call skipped: C018
+2026-12-01 10:53:16,162 | WARNING | Duplicate call skipped: C022
+2026-12-01 10:53:16,162 | WARNING | Duplicate call skipped: C031
+2026-12-01 10:53:16,162 | INFO | Data reconciliation checks passed
+2026-12-01 10:53:16,162 | INFO | Quality checks passed | invalid=15.00% | limit=20.00%
+2026-12-01 10:53:16,171 | INFO | Import completed | total=100 valid=79 invalid=15 duplicate=6
+2026-12-01 11:36:24,299 | INFO | Import started
+2026-12-01 11:36:24,314 | INFO | Run b4247633-34e7-4d0f-a8e6-37613e2c0f7b started
+2026-12-01 11:36:24,315 | WARNING | Invalid status in call C006: 'mised'
+2026-12-01 11:36:24,315 | WARNING | Duplicate call skipped: C001
+2026-12-01 11:36:24,315 | WARNING | CSV line 10: invalid duration in call C008: 'hello'
+2026-12-01 11:36:24,315 | WARNING | CSV line 11: invalid date in call C009: '2026-02-30'
+2026-12-01 11:36:24,315 | WARNING | CSV line 12: invalid date in call C010: '2026-02-30'
+2026-12-01 11:36:24,315 | WARNING | CSV line 13: missing call ID
+2026-12-01 11:36:24,315 | WARNING | Invalid status in call C020: 'unknown'
+2026-12-01 11:36:24,315 | WARNING | Invalid status in call C021: 'unknown'
+2026-12-01 11:36:24,316 | WARNING | CSV line 33: invalid duration in call C030: 'hello'
+2026-12-01 11:36:24,316 | WARNING | CSV line 34: invalid duration in call C031: 'hello'
+2026-12-01 11:36:24,316 | WARNING | CSV line 43: invalid duration in call C040: '-15'
+2026-12-01 11:36:24,316 | WARNING | CSV line 44: invalid duration in call C041: '-15'
+2026-12-01 11:36:24,316 | WARNING | CSV line 53: invalid date in call C050: '2026-11-31'
+2026-12-01 11:36:24,316 | WARNING | CSV line 54: invalid date in call C051: '2026-11-31'
+2026-12-01 11:36:24,316 | WARNING | CSV line 63: missing call ID
+2026-12-01 11:36:24,317 | WARNING | CSV line 64: missing or extra fields
+2026-12-01 11:36:24,317 | WARNING | Duplicate call skipped: C011
+2026-12-01 11:36:24,317 | WARNING | Duplicate call skipped: C014
+2026-12-01 11:36:24,317 | WARNING | Duplicate call skipped: C018
+2026-12-01 11:36:24,317 | WARNING | Duplicate call skipped: C022
+2026-12-01 11:36:24,317 | WARNING | Duplicate call skipped: C031
+2026-12-01 11:36:24,317 | INFO | Data reconciliation checks passed
+2026-12-01 11:36:24,318 | INFO | Quality checks passed | invalid=15.00% | limit=20.00%
+2026-12-01 11:36:24,342 | INFO | Import completed | total=100 valid=79 invalid=15 duplicate=6
