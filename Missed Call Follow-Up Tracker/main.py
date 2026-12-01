@@ -18,9 +18,10 @@ from database import (initialize_database,
                       get_callback_candidates,
                       )
 
-from config import CALLBACK_THRESHOLD
-import logging #Pythons inbuilt tool for recording events
+from config import CALLBACK_THRESHOLD, MAX_INVALID_PERCENT,MIN_INPUT_RECORDS
 
+import logging #Pythons inbuilt tool for recording events
+from quality import check_summary_totals, check_invalid_percentage,check_input_volume
 import sqlite3 #Access SQLites db exception types
 
 def summarize_calls(filename):
@@ -186,6 +187,30 @@ if __name__ == "__main__":
     try:
         # Attempt to read and process the input file
         summary = summarize_calls(data_file)
+
+        #Confirm that the file contains enough records
+        check_input_volume(summary, MIN_INPUT_RECORDS)
+        
+
+        #Stop inconsitent results before they reach the db
+        check_summary_totals(summary)
+
+        logging.info("Data reconciliation checks passed")
+
+        #Check that the batch to be uploaded meets out quality requirement
+        invalid_percent = check_invalid_percentage(
+            summary,
+            MAX_INVALID_PERCENT,
+        ) 
+        #Include the measurement and limit in the saved report
+        summary["invalid_percent"] = round(invalid_percent, 2)
+        summary["max_invalid_percent"] = MAX_INVALID_PERCENT
+
+        logging.info(
+            "Quality checks passed | invalid=%.2f%% | limit=%.2f%%",
+            invalid_percent,
+            MAX_INVALID_PERCENT,
+        )
 
 
     except FileNotFoundError:

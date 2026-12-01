@@ -71,7 +71,7 @@ foreach ($summary["callback_candidates"] as $candidate) {
 </head>
 <body>
     <h1>Missed Call Tracker</h1>
-
+    <p><a href="calls.php">View cleaned call records</a></p>
     <p>
         Report generated:
         <?= escape($summary["generated_at"]) ?>
