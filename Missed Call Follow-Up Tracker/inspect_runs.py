@@ -33,3 +33,4 @@ try:
         print(f"Input: {total} | Valid: {valid} | Inserted: {inserted}")
 finally:
     connection.close()
+
