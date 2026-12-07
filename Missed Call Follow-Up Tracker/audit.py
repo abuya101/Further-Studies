@@ -100,4 +100,51 @@ def finish_successful_run(filename, run_id, summary):
         raise
     finally:
         connection.close()
-        
+
+def finish_failed_run(filename, run_id, error_message, summary=None):
+    #Record when the failure was handled
+    finished_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    # If processing never returned a summary, counts remain unknown.
+    # Python None becomes SQL NULL.
+    connection = sqlite3.connect(filename)
+    counts = summary if summary is not None else {}
+
+    try:
+                # Update this execution only, leaving other audit rows unchanged
+        cursor = connection.execute("""
+            UPDATE pipeline_runs
+            SET finished_at = ?,
+                status = 'failed',
+                total_records = ?,
+                valid_records = ?,
+                invalid_records = ?,
+                duplicate_records = ?,
+                inserted_records = ?,
+                error_message = ?
+            WHERE run_id = ? AND status = 'running'
+        """, (
+            finished_at,
+            counts.get("total_calls"),
+            counts.get("valid_call_count"),
+            counts.get("invalid_calls"),
+            counts.get("duplicate_calls"),
+            counts.get("inserted_calls"),
+            str(error_message),
+            run_id,
+        ))
+
+        # Confirm that we updated exactly one running execution
+        if cursor.rowcount != 1:
+            raise ValueError(
+                f"Expected one running audit record for run {run_id}."
+            )
+
+        connection.commit()
+
+    except (sqlite3.Error, ValueError):
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
