@@ -67,15 +67,22 @@ with open("sales.csv", "r", newline="", encoding="utf-8") as file:
         print(f"{label}: {product} - Ksh {order_amount}")
             
         
-            
+    summary = {
+        "total_sales": total_sales,
+        "order_count": order_count,
+        "average_order_amount": calculate_average(total_sales, order_count),
+        "sales_by_product": sales_by_product,
+        "units_by_product": units_by_product,
+        "sales_by_date": sales_by_date,
+    }       
         
 
 
     average = calculate_order_amount(total_sales, order_count)  
         
 
-    print(f"Total sales: Ksh {total_sales}")
-    print(f"Number of orders: {order_count}")
+    print(f"Total sales: Ksh {summary['total_sales']}")
+    print(f"Number of orders: {summary['order_count']}")
     if average is None:
         print("No orders found.")
     else:
