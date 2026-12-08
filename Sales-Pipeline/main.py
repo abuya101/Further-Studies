@@ -1,6 +1,20 @@
 #Start by importing Python's in built CSV Reader
 import csv
 
+def calculate_order_amount(quantity, unit_price):
+    return quantity * unit_price
+
+def clasify_order(amount, threshold=300):
+    if amount >= threshold:
+        return "Large order."
+    return "Standard order."
+
+def calculate_average(total, count):
+    if count == 0:
+        return None
+
+    return total / count
+
 #Open our sales.csv file
 with open("sales.csv", "r", newline="", encoding="utf-8") as file:
 
@@ -11,6 +25,7 @@ with open("sales.csv", "r", newline="", encoding="utf-8") as file:
     order_count = 0
     sales_by_product = {}
     sales_by_date = {}
+    units_by_product = {}
 
 
 
@@ -18,7 +33,7 @@ with open("sales.csv", "r", newline="", encoding="utf-8") as file:
     for sale in reader:
         
         #Get teh product name
-        product = sale["product"]
+        product = sale["product"].strip().lower()
 
         order_date = sale["order_date"]
 
@@ -26,12 +41,16 @@ with open("sales.csv", "r", newline="", encoding="utf-8") as file:
         price = int(sale["unit_price"])
         quantity = int(sale["quantity"])
 
+        if product not in units_by_product:
+            units_by_product[product] = 0
+        units_by_product[product] += quantity
+
         #calculate the total order amount for each product
-        order_amount = quantity * price
+        order_amount = calculate_order_amount(quantity, price)
 
         if order_date not in sales_by_date:
-            sales_by_date[order_date] = 
-        sales_by_date[order_date] += 
+            sales_by_date[order_date] = 0
+        sales_by_date[order_date] += order_amount
 
         if product not in sales_by_product:
             sales_by_product[product] = 0
@@ -43,22 +62,24 @@ with open("sales.csv", "r", newline="", encoding="utf-8") as file:
         order_count += 1
 
         
-        if order_amount >= 200:
-            print(f"Large order: {product} - KSH {order_amount}")
-        else:
-            print(f"{product}: KSH {order_amount}")
+        label = clasify_order(order_amount)
+
+        print(f"{label}: {product} - Ksh {order_amount}")
+            
+        
+            
         
 
 
-        
+    average = calculate_order_amount(total_sales, order_count)  
         
 
     print(f"Total sales: Ksh {total_sales}")
     print(f"Number of orders: {order_count}")
-    if order_count > 0:
-        print(f"Average order amount: KSh {total_sales / order_count:.2f}")
+    if average is None:
+        print("No orders found.")
     else:
-        print("No orders found. Average amount is unavailable.")
+        print(f"Average order amount: Ksh {average:.2f}")
 
     print("\nSales by product:")
 
@@ -69,4 +90,14 @@ with open("sales.csv", "r", newline="", encoding="utf-8") as file:
 
     for order_date, amount in sales_by_date.items():
         print(f"{order_date}: KSh {amount}")
+
+    print("\nProduct Sales Summary:")
+
+    for product, units in units_by_product.items():
+        amount = sales_by_product[product]
         
+        print(f"{product}: {units} {product}s sold for a total of Ksh{amount}")
+
+        
+
+
